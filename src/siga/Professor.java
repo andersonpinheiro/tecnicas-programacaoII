@@ -1,16 +1,33 @@
 package siga;
 
 /**
- * Código INICIAL da disciplina.
+ * Representa um professor responsável por atividades acadêmicas.
  *
- * Observe que Aluno e Professor repetem os atributos "nome" e "matricula"/"registro".
- * Na atividade da Aula 1, essa duplicação será eliminada com a criação de uma
- * superclasse comum (Pessoa), aplicando herança.
+ * O professor herda de {@link Pessoa} os dados comuns e possui um código
+ * SIAPE próprio.
  */
-public class Professor {
+public class Professor extends Pessoa {
 
-    // Atributos públicos: mesma violação de encapsulamento da classe Aluno.
-    public String nome;
-    public String siape;
-    public boolean ativo;
+    private String siape;
+
+    public Professor(String nome, String siape) {
+        super(nome);
+        setSiape(siape);
+    }
+
+    public Professor(String nome, String siape, boolean ativo) {
+        super(nome, ativo);
+        setSiape(siape);
+    }
+
+    public String getSiape() {
+        return siape;
+    }
+
+    public void setSiape(String siape) {
+        if (siape == null || siape.trim().isEmpty()) {
+            throw new IllegalArgumentException("O SIAPE não pode ser nulo ou vazio.");
+        }
+        this.siape = siape.trim();
+    }
 }

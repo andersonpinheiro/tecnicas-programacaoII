@@ -1,54 +1,65 @@
 package siga;
 
 /**
- * Ponto de entrada do SIGA (código INICIAL).
- *
- * Esta classe demonstra os problemas do código atual, que servirão de
- * ponto de partida para a atividade prática da Aula 1.
+ * Ponto de entrada da aplicação e demonstração das classes do SIGA.
  */
 public class Main {
 
     public static void main(String[] args) {
         System.out.println("=== SIGA - Sistema de Gestão Acadêmica Simplificado ===");
-        System.out.println("Versão INICIAL (a ser refatorada na Aula 1)\n");
+        System.out.println("Versão REFATORADA (Aula 1 - POO Aplicada)\n");
 
-        // Criação de um aluno. Como não há construtor, preenchemos campo a campo.
-        Aluno a1 = new Aluno();
-        a1.nome = "Maria Silva";
-        a1.matricula = "2026001";
-        a1.media = 8.5;
-        a1.ativo = true;
+        // 1. Instanciação com construtores e estado protegido
+        Aluno a1 = new Aluno("Maria Silva", "2026001", 8.5, true);
+        Aluno a2 = new Aluno("João Souza", "2026002");
+        Professor p1 = new Professor("Ana Pereira", "SP12345");
 
-        // PROBLEMA 1: nada impede um estado inválido.
-        // A linha abaixo atribui uma média impossível, e o objeto aceita.
-        Aluno a2 = new Aluno();
-        a2.nome = "João Souza";
-        a2.matricula = "2026002";
-        a2.media = -5;      // média inválida: não deveria ser permitida
-        a2.ativo = true;
+        // 2. Demonstração da proteção de integridade (validação de média)
+        System.out.println("--- Teste de Integridade e Encapsulamento ---");
+        try {
+            System.out.println("Tentando atribuir média inválida (-5.0)...");
+            a2.setMedia(-5.0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Proteção ativada: " + e.getMessage());
+        }
 
-        // PROBLEMA 2: o estado interno pode ser alterado por qualquer código,
-        // sem nenhuma validação ou controle.
-        a1.media = 15;      // média maior que 10: também deveria ser impedida
+        try {
+            System.out.println("Tentando atribuir média inválida (15.0)...");
+            a1.setMedia(15.0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Proteção ativada: " + e.getMessage());
+        }
 
+        System.out.println("\n--- Dados dos Participantes ---");
         imprimirAluno(a1);
         imprimirAluno(a2);
+        imprimirProfessor(p1);
 
-        Professor p1 = new Professor();
-        p1.nome = "Ana Pereira";
-        p1.siape = "SP12345";
-        p1.ativo = true;
-        System.out.println("Professor: " + p1.nome + " (SIAPE " + p1.siape + ")");
+        // 3. Demonstração de Composição/Agregação (Turma)
+        System.out.println("\n--- Criação e Gestão de Turma ---");
+        Turma turmaTP2 = new Turma("TP2-2026", "Técnicas de Programação II", p1);
+        turmaTP2.matricularAluno(a1);
+        turmaTP2.matricularAluno(a2);
 
-        System.out.println("\nObserve que o programa aceitou médias inválidas (-5 e 15).");
-        System.out.println("Sua tarefa na Aula 1 é refatorar este código para impedir isso.");
+        System.out.println("Turma: " + turmaTP2.getDisciplina() + " (" + turmaTP2.getCodigo() + ")");
+        System.out.println("Professor Responsável: " + turmaTP2.getProfessor().getNome());
+        System.out.println("Alunos Matriculados (" + turmaTP2.getQuantidadeAlunos() + "):");
+
+        for (Aluno aluno : turmaTP2.getAlunos()) {
+            System.out.println(" - " + aluno.getNome() + " (RA: " + aluno.getMatricula() + ")");
+        }
     }
 
-    // Método utilitário para exibir os dados de um aluno.
     private static void imprimirAluno(Aluno aluno) {
-        System.out.println("Aluno: " + aluno.nome
-                + " | Matrícula: " + aluno.matricula
-                + " | Média: " + aluno.media
-                + " | Ativo: " + (aluno.ativo ? "sim" : "não"));
+        System.out.println("Aluno: " + aluno.getNome()
+                + " | Matrícula: " + aluno.getMatricula()
+                + " | Média: " + aluno.getMedia()
+                + " | Ativo: " + (aluno.isAtivo() ? "sim" : "não"));
+    }
+
+    private static void imprimirProfessor(Professor professor) {
+        System.out.println("Professor: " + professor.getNome()
+                + " | SIAPE: " + professor.getSiape()
+                + " | Ativo: " + (professor.isAtivo() ? "sim" : "não"));
     }
 }

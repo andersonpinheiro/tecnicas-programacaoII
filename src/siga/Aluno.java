@@ -1,24 +1,47 @@
 package siga;
 
 /**
- * Sistema de Gestão Acadêmica Simplificado (SIGA)
- * Técnicas de Programação II - Fatec de Porto Ferreira
+ * Representa um aluno do sistema acadêmico.
  *
- * ATENÇÃO: código INICIAL da disciplina.
- * Esta classe apresenta, propositalmente, problemas de orientação a objetos
- * que serão corrigidos na atividade prática da Aula 1.
- *
- * Problema principal: os atributos são PÚBLICOS, expondo o estado interno
- * do objeto e permitindo que qualquer código o coloque em um estado inválido
- * (por exemplo, uma média negativa ou maior que 10).
+ * Mantém a matrícula e a média do aluno, validando os dados antes de
+ * armazená-los.
  */
-public class Aluno {
+public class Aluno extends Pessoa {
 
-    // Atributos públicos: violação do encapsulamento.
-    public String nome;
-    public String matricula;
-    public double media;
-    public boolean ativo;
+    private String matricula;
+    private double media;
 
-    // Sem construtor: o objeto pode ser criado em estado incompleto/inconsistente.
+    public Aluno(String nome, String matricula) {
+        super(nome);
+        setMatricula(matricula);
+        this.media = 0.0;
+    }
+
+    public Aluno(String nome, String matricula, double media, boolean ativo) {
+        super(nome, ativo);
+        setMatricula(matricula);
+        setMedia(media);
+    }
+
+    public String getMatricula() {
+        return matricula;
+    }
+
+    public void setMatricula(String matricula) {
+        if (matricula == null || matricula.trim().isEmpty()) {
+            throw new IllegalArgumentException("A matrícula não pode ser nula ou vazia.");
+        }
+        this.matricula = matricula.trim();
+    }
+
+    public double getMedia() {
+        return media;
+    }
+
+    public void setMedia(double media) {
+        if (media < 0.0 || media > 10.0) {
+            throw new IllegalArgumentException("A média deve estar entre 0.0 e 10.0.");
+        }
+        this.media = media;
+    }
 }
