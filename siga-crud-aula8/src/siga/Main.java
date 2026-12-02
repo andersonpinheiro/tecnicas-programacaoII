@@ -3,19 +3,16 @@ package siga;
 import java.util.List;
 
 /**
- * Ponto de entrada do SIGA (código INICIAL da atividade da Aula 8).
+ * Camada de apresentação em console do SIGA (Aula 8 — CRUD completo e Etapa 1).
  *
- * Esta é a camada de APRESENTAÇÃO. Ela demonstra, em execução, os três
- * deslizes que você deverá corrigir — e contém, ela própria, um deles.
- *
- * DESLIZE 3 (aqui): a validação da média está repetida nesta camada, com um
- * limite DIFERENTE do usado no ServicoAluno (aqui aceita até 100). Regra de
- * domínio duplicada em dois lugares acaba divergindo, como se vê.
+ * <p>Delega todas as operações e regras de domínio para {@link ServicoAluno},
+ * limitando-se a acionar os fluxos de demonstração e traduzir exceções em
+ * mensagens compreensíveis ao usuário.</p>
  */
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("=== SIGA - Atividade CRUD e Etapa 1 (código inicial) ===\n");
+        System.out.println("=== SIGA - CRUD Completo e Camada de Serviço (Refatorado) ===\n");
 
         AlunoDAO dao = new AlunoDAOMemoria();
         ServicoAluno servico = new ServicoAluno(dao);
@@ -31,7 +28,7 @@ public class Main {
             System.out.println("  " + aluno);
         }
 
-        // CORREÇÃO DESLIZE 1: a lista agora é uma cópia. Modificá-la não afeta o DAO.
+        // Cópia defensiva: mutações na lista retornada não afetam o DAO.
         List<Aluno> lista = servico.listar();
         lista.add(new Aluno("Intruso Silva", "9999999", 10));
         System.out.println("\nApós a tela inserir um aluno DIRETAMENTE na lista retornada:");
@@ -40,7 +37,7 @@ public class Main {
         }
         System.out.println("  (o 'Intruso' NÃO entrou no sistema, graças à cópia defensiva)");
 
-        // CORREÇÃO DESLIZE 2: exclusão não é mais silenciosa.
+        // Exclusão com verificação de existência.
         System.out.println("\nExclusão de matrícula inexistente:");
         try {
             servico.excluir("0000000");
@@ -48,7 +45,7 @@ public class Main {
             System.out.println("  Serviço recusou exclusão: " + e.getMessage());
         }
 
-        // CORREÇÃO DESLIZE 3: a camada de apresentação apenas confia no serviço.
+        // Validação centralizada no serviço (média permitida apenas entre 0 e 10).
         Aluno suspeito = new Aluno("Média Absurda", "2026003", 50);
         System.out.println("\nTentativa de cadastrar aluno com média 50:");
         try {
@@ -79,7 +76,6 @@ public class Main {
         System.out.println("\n=== Atividade Concluída ===");
     }
 
-    /** Apresentação: traduz as exceções do serviço em mensagens ao usuário. */
     private static void cadastrar(ServicoAluno servico, Aluno aluno) {
         try {
             servico.cadastrar(aluno);

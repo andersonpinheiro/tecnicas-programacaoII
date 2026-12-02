@@ -4,16 +4,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Padrão Adapter (Adapter): adapta o componente incompatível (SecretariaLegadoWS)
- * para o formato esperado pelo domínio (FonteDeAlunos).
- * Centraliza a conversão de String[][] para List<Aluno> e resolve
- * a regra de formatação (equalsIgnoreCase) em um único lugar.
+ * Padrão Adapter (Adapter): adapta o componente externo {@link SecretariaLegadoWS}
+ * para a interface esperada pelo domínio ({@link FonteDeAlunos}).
+ *
+ * <p>Centraliza a conversão de {@code String[][]} para {@code List<Aluno>} e aplica
+ * a normalização de situação ({@code "A"}/{@code "a"}) em um único ponto do sistema.</p>
  */
 public class AdaptadorSecretariaLegado implements FonteDeAlunos {
 
     private final SecretariaLegadoWS servicoLegado;
 
-    // Recebe o objeto legado via Composição
+    /**
+     * Cria o adaptador envolvendo o serviço legado por composição.
+     *
+     * @param servicoLegado instância do serviço externo da secretaria; não deve ser nula
+     */
     public AdaptadorSecretariaLegado(SecretariaLegadoWS servicoLegado) {
         this.servicoLegado = servicoLegado;
     }
@@ -21,10 +26,8 @@ public class AdaptadorSecretariaLegado implements FonteDeAlunos {
     @Override
     public List<Aluno> buscarTodos() {
         List<Aluno> alunos = new ArrayList<>();
-        // Faz a chamada ao legado e converte os dados centralizadamente
         for (String[] linha : servicoLegado.consultarTabelaAlunos()) {
             Aluno aluno = new Aluno(linha[0], linha[1]);
-            // Correção da divergência centralizada aqui (equalsIgnoreCase)
             aluno.setAtivo("A".equalsIgnoreCase(linha[2]));
             alunos.add(aluno);
         }
