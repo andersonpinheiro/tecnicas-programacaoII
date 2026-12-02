@@ -1,0 +1,16 @@
+# Artefatos de compilação Java e Javadoc gerado
+bin/
+target/
+out/
+docs/javadoc/
+*.class
+*.jar
+
+# Metadados de sistema operacional e IDEs
+.DS_Store
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
