@@ -168,9 +168,9 @@ Em linha com a transparência técnica esperada na entrega final, estas são as 
 
 Para demonstrar a prática de manter código e documentação sincronizados no mesmo passo de versionamento (evitando documentação obsoleta):
 
-- **Commit conjunto (código + Javadoc de contrato + documentação):** `__COMMIT_ETAPA5_HASH__`
-- **Quantidade de arquivos alterados no commit:** `__COMMIT_ETAPA5_ARQUIVOS__` arquivos (contendo interfaces e serviços `.java` atualizados com contratos Javadoc e melhorias de validação/falha explícita junto com este `README.md` e o `siga-solid-aula3/README.md`).
+- **Commit conjunto (código + Javadoc de contrato + documentação):** `5f0aa04`
+- **Quantidade de arquivos alterados no commit:** `33` arquivos (contendo interfaces e serviços `.java` atualizados com contratos Javadoc e melhorias de validação/falha explícita junto com este `README.md` e o `siga-solid-aula3/README.md`).
 - **Como verificar localmente:**
   ```bash
-  git show --stat __COMMIT_ETAPA5_HASH__
+  git show --stat 5f0aa04
   ```
